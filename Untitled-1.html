@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electricity Classifier</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        
+        .container {
+            background-color: white;
+            width: 500px;
+            margin: 100px auto;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 5px 5px 10px gray;
+        }
+        
+        h2 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            background-color: #2c3e6b;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+        
+        .logo h3 {
+            margin: 0;
+            font-size: 20px;
+        }
+        
+        .logo p {
+            margin: 5px 0 0;
+            font-size: 12px;
+        }
+        
+        .kwh-box {
+            background-color: #333;
+            color: yellow;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 32px;
+            font-weight: bold;
+            font-family: monospace;
+            margin: 20px 0;
+        }
+        
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 10px 0;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        button {
+            background-color: orange;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        
+        button:hover {
+            background-color: darkorange;
+        }
+        
+        .error {
+            color: red;
+            font-style: italic;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Electricity Consumption Classifier</h2>
+    
+    <div class="logo">
+        <h3>POWER & EFFICIENCY</h3>
+        <p>EST.2024</p>
+    </div>
+    
+    <div class="kwh-box">
+        kWh
+    </div>
+    
+    <input type="text" id="consumption" placeholder="Input kilowatt per hour?">
+    <br>
+    <button onclick="check_class()">Consumption Classification</button>
+    <br>
+    <p id="message1" class="error"></p>
+</div>
+
+<script>
+    function check_class() {
+        // Get the value from the input box
+        var checker = document.getElementById("consumption").value;
+        
+        // Define the categories
+        var A = "Lifeline Consumer";
+        var B = "Low Consumption";
+        var C = "Average Consumption";
+        var D = "High Consumption";
+        var E = "Very High Consumption";
+        
+        // Check if input is empty, not a number, or negative
+        if (checker == "") {
+            document.getElementById("message1").innerHTML = "Please enter a number.";
+        }
+        else if (isNaN(checker)) {
+            document.getElementById("message1").innerHTML = "Please input a valid number.";
+        }
+        else if (checker < 0) {
+            document.getElementById("message1").innerHTML = "Please input a valid number.";
+        }
+        else if (checker <= 100) {
+            alert(A + " : Discounted electricity rates to help low-income households.");
+            window.location.reload();
+        }
+        else if (checker <= 200) {
+            alert(B + " : Normal residential rate.");
+            window.location.reload();
+        }
+        else if (checker <= 300) {
+            alert(C + " : Typical electricity usage.");
+            window.location.reload();
+        }
+        else if (checker <= 500) {
+            alert(D + " : Higher electricity usage.");
+            window.location.reload();
+        }
+        else {
+            alert(E + " : Heavy electricity users.");
+            window.location.reload();
+        }
+    }
+</script>
+
+</body>
+</html>
